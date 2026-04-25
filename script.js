@@ -164,11 +164,25 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('mc-next').addEventListener('click', ()=>{ month++; if (month>11){ month=0; year++; } render(); });
     const toggle = document.getElementById('mc-toggle');
     const gridWrap = document.getElementById('mc-grid').parentElement;
+    const mcBody = document.getElementById('mc-body');
     let collapsed = false;
-    toggle.addEventListener('click', ()=>{
-      collapsed = !collapsed;
-      if (collapsed){ grid.style.display='none'; document.querySelector('.mc-weekdays').style.display='none'; toggle.textContent='▸'; } else { grid.style.display='grid'; document.querySelector('.mc-weekdays').style.display='grid'; toggle.textContent='▾'; }
-    });
+    function setCollapsed(v){
+      collapsed = v;
+      if (collapsed){
+        mcBody.style.maxHeight = '0px';
+        mcBody.style.opacity = '0';
+        document.querySelector('.mc-weekdays').style.display='none';
+        toggle.textContent='▸';
+        toggle.setAttribute('aria-expanded','false');
+      } else {
+        mcBody.style.maxHeight = '1200px';
+        mcBody.style.opacity = '1';
+        document.querySelector('.mc-weekdays').style.display='grid';
+        toggle.textContent='▾';
+        toggle.setAttribute('aria-expanded','true');
+      }
+    }
+    toggle.addEventListener('click', ()=>{ setCollapsed(!collapsed); });
       // summary: find next Monday
       if (summary){
         const nextMonday = (() => {
@@ -190,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // default collapsed on mobile and compact by default
   const defaultCollapsed = window.matchMedia('(max-width: 720px)').matches;
   const toggleBtn = document.getElementById('mc-toggle');
-  if (toggleBtn && defaultCollapsed){ toggleBtn.click(); }
+  if (toggleBtn && defaultCollapsed){ setTimeout(()=>{ toggleBtn.click(); }, 60); }
 
   // Summon counter logic
   const mcCountEl = document.getElementById('mc-count');
