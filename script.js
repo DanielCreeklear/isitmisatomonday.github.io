@@ -20,10 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
   msgEl.textContent = isMonday ? "It's Misato monday!" : "It's not Misato monday!";
 
   let justUnmuted = false;
+  const sessionKey = 'misato_played';
+  const userPlayedBefore = sessionStorage.getItem(sessionKey) === '1';
 
   async function tryAutoPlay(){
     if (!audio) return;
     try{
+      audio.volume = 1;
       await audio.play();
       playBtn.textContent = '⏸';
       setStatus('Playing');
@@ -31,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }catch(e){
       try{
         audio.muted = true;
+        audio.volume = 1;
         await audio.play();
         playBtn.textContent = '⏸';
         setStatus('Playing (muted)');
@@ -38,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
           audio.muted = false;
           justUnmuted = true;
           setTimeout(()=>{ justUnmuted = false; }, 350);
-          try{ await audio.play(); setStatus('Playing'); }catch(_){ setStatus('Playing (muted) — tap to unmute'); }
+          try{ audio.volume = 1; await audio.play(); setStatus('Playing'); sessionStorage.setItem(sessionKey, '1'); }catch(_){ setStatus('Playing (muted) — tap to unmute'); }
           document.removeEventListener('pointerdown', onFirstGesture);
         };
         document.addEventListener('pointerdown', onFirstGesture, { once: true });
@@ -59,7 +63,9 @@ document.addEventListener('DOMContentLoaded', () => {
     try{
       if (audio.paused){
         audio.muted = false;
+        audio.volume = 1;
         await audio.play();
+        sessionStorage.setItem(sessionKey, '1');
         playBtn.textContent = '⏸';
         setStatus('Playing');
       }else{
