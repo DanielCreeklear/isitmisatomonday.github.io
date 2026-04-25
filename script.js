@@ -130,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function render(){
       grid.innerHTML = '';
       const title = document.getElementById('mc-title');
+      const summary = document.getElementById('mc-summary');
       const first = new Date(year, month, 1);
       const last = new Date(year, month+1, 0);
       title.textContent = first.toLocaleString('en-US', { month: 'long', year: 'numeric' });
@@ -168,10 +169,28 @@ document.addEventListener('DOMContentLoaded', () => {
       collapsed = !collapsed;
       if (collapsed){ grid.style.display='none'; document.querySelector('.mc-weekdays').style.display='none'; toggle.textContent='▸'; } else { grid.style.display='grid'; document.querySelector('.mc-weekdays').style.display='grid'; toggle.textContent='▾'; }
     });
-    render();
+      // summary: find next Monday
+      if (summary){
+        const nextMonday = (() => {
+          const today = new Date();
+          for (let i=0;i<14;i++){
+            const d = new Date(today.getFullYear(), today.getMonth(), today.getDate()+i);
+            if (d.getDay()===1) return d;
+          }
+          return null;
+        })();
+        if (nextMonday) summary.textContent = `Next Misato Monday: ${nextMonday.toLocaleDateString('en-US', { month:'short', day:'numeric' })}`;
+      }
+
+      render();
   }
 
   buildCalendar('mc-grid');
+
+  // default collapsed on mobile and compact by default
+  const defaultCollapsed = window.matchMedia('(max-width: 720px)').matches;
+  const toggleBtn = document.getElementById('mc-toggle');
+  if (toggleBtn && defaultCollapsed){ toggleBtn.click(); }
 
   // Summon counter logic
   const mcCountEl = document.getElementById('mc-count');
