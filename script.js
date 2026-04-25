@@ -67,11 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       if (audio.paused) {
         await audio.play();
-        playBtn.textContent = 'Pause';
+        playBtn.textContent = '⏸';
         setStatus('Playing');
       } else {
         audio.pause();
-        playBtn.textContent = 'Play';
+        playBtn.textContent = '▶';
         setStatus('Paused');
       }
     } catch (err) {
@@ -87,6 +87,38 @@ document.addEventListener('DOMContentLoaded', () => {
   audio.addEventListener('playing', () => setStatus('Playing'));
   audio.addEventListener('ended', () => setStatus('Ended'));
   audio.addEventListener('error', () => setStatus('Audio error'));
+
+  // Progress bar support
+  const progress = document.getElementById('progress');
+  const progressFilled = document.getElementById('progress-filled');
+  const timeElapsed = document.getElementById('time-elapsed');
+  const timeDuration = document.getElementById('time-duration');
+
+  function formatTime(sec){
+    if (!isFinite(sec)) return '0:00';
+    const s = Math.floor(sec%60).toString().padStart(2,'0');
+    const m = Math.floor(sec/60);
+    return `${m}:${s}`;
+  }
+
+  audio.addEventListener('loadedmetadata', () => {
+    timeDuration.textContent = formatTime(audio.duration);
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    const pct = (audio.currentTime / (audio.duration || 1)) * 100;
+    progressFilled.style.width = `${pct}%`;
+    timeElapsed.textContent = formatTime(audio.currentTime);
+  });
+
+  // Seek on progress click
+  const progressWrap = document.getElementById('progress-wrap');
+  progressWrap.addEventListener('click', (e)=>{
+    const rect = progress.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const pct = Math.max(0, Math.min(1, x / rect.width));
+    if (audio.duration) audio.currentTime = pct * audio.duration;
+  });
 
   // Optional: keyboard accessibility — Space/Enter on button already works by default.
 });

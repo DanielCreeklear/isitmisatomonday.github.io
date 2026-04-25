@@ -23,19 +23,37 @@
         <h2 id="status-message" class="message" aria-live="polite">—</h2>
 
         <div class="player" role="region" aria-label="Misato theme">
-          <img src="https://static.wikia.nocookie.net/evangelion/images/d/dc/NGE01_30.png/revision/latest/scale-to-width-down/1200?cb=20190901081329" alt="Misato car" width="80" height="70" />
-          <div class="sound-player">
-            <!-- Attempt autoplay (may be blocked). playsinline for iOS. controls as a fallback. -->
-            <audio id="misato-audio" preload="metadata" autoplay playsinline controls>
-              <source src="misato-theme.mp3" type="audio/mpeg">
-              Your browser does not support the audio element.
-            </audio>
-            <button id="play-btn" aria-controls="misato-audio">Play</button>
-            <div id="audio-status" class="audio-status" aria-live="polite"></div>
-          </div>
-          <div class="player-text">
-            <p>MISATO THEME</p>
-            <p class="only-monday">ONLY MONDAY</p>
+          <img class="player-art" src="https://static.wikia.nocookie.net/evangelion/images/d/dc/NGE01_30.png/revision/latest/scale-to-width-down/1200?cb=20190901081329" alt="Misato car" width="100" height="80" />
+
+          <div class="player-body">
+            <div class="player-meta">
+              <div class="player-title">MISATO THEME</div>
+              <div class="player-sub">ONLY MONDAY</div>
+            </div>
+
+            <div class="player-controls">
+              <!-- hidden native controls: we control playback via custom UI -->
+              <audio id="misato-audio" preload="metadata">
+                <source src="misato-theme.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+              </audio>
+
+              <button id="play-btn" class="play-btn" aria-label="Play or pause">▶</button>
+
+              <div class="progress-wrap" id="progress-wrap" aria-hidden="false">
+                <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-filled" id="progress-filled" style="width:0%"></div>
+                </div>
+              </div>
+
+              <div class="time">
+                <span id="time-elapsed">0:00</span>
+                <span class="sep">/</span>
+                <span id="time-duration">0:00</span>
+              </div>
+
+              <div id="audio-status" class="audio-status" aria-live="polite"></div>
+            </div>
           </div>
         </div>
       </main>
