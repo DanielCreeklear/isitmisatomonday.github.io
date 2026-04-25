@@ -1,60 +1,50 @@
 <!DOCTYPE html>
-<html lang="eng-us">
+<html lang="en">
   <head>
-    <meta charset="utf-8"/>
-    <title>Is it Misato monday?</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Is it Misato Monday?</title>
     <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style_index.css">
   </head>
   <body>
-    <script>
-      var now = new Date();
-      var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      var today = days[now.getDay()];
-    </script>
-    <div class="title">
-      <img src="misato_hehe.jpg" alt="Misato dancing" />
-      <h1>
-        <script>
-          if (today == "Monday")
-          {
-            document.write("TODAY IS MISATO MONDAY");
-          }
-          else
-          {
-            document.write("IS TODAY MISATO MONDAY?");
-          }
-        </script>
-      </h1>
-    </div>
-    <div class="calendar-header">
-      <p>TODAY:</p>
-    </div>
-    <div class="calendar-page">
-      <p>
-        <script>
-          document.write(today);
-        </script>
-      </p>
-      <h2 class="message">
-        <script>
-          if (today != "Monday") {
-            document.write("It's not Misato monday!");
-          } else {
-            document.write("It's Misato monday!");
-          }
-        </script>
-      </h2>
-      <div class="player">
-        <img src="https://static.wikia.nocookie.net/evangelion/images/d/dc/NGE01_30.png/revision/latest/scale-to-width-down/1200?cb=20190901081329" alt="Misato car" />
-        <div class="sound-player">
-          <audio autoplay="autoplay" controls="controls">
-            <source src="misato-theme.mp3" type="audio/mp3"/>
-          </audio>
+    <div class="container">
+      <header class="title">
+        <img src="misato_hehe.jpg" alt="Misato dancing" width="100" height="82" />
+        <h1 id="page-title">IS TODAY MISATO MONDAY?</h1>
+      </header>
+
+      <div class="calendar-header">
+        <p>TODAY:</p>
+      </div>
+
+      <main class="calendar-page">
+        <p id="day-name" aria-live="polite">—</p>
+        <h2 id="status-message" class="message" aria-live="polite">—</h2>
+
+        <div class="player" role="region" aria-label="Misato theme">
+          <img src="https://static.wikia.nocookie.net/evangelion/images/d/dc/NGE01_30.png/revision/latest/scale-to-width-down/1200?cb=20190901081329" alt="Misato car" width="80" height="70" />
+          <div class="sound-player">
+            <audio id="misato-audio" preload="metadata">
+              <!-- Prefer .ogg and fallback to .mp3; add misato-theme.ogg to repo for widest compatibility -->
+              <source src="misato-theme.ogg" type="audio/ogg">
+              <source src="misato-theme.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+            <button id="play-btn" aria-controls="misato-audio">Play</button>
+          </div>
+          <div class="player-text">
+            <p>MISATO THEME</p>
+            <p class="only-monday">ONLY MONDAY</p>
+          </div>
         </div>
-        <p>MISATO THEME</p>
-        <p style="font-size: 15px;">ONLY MONDAY</p>
-      </div>
-      </div>
-   </body>
+      </main>
+    </div>
+
+    <noscript>
+      <p>Please enable JavaScript to see the current day and play the audio.</p>
+    </noscript>
+
+    <script src="script.js" defer></script>
+  </body>
 </html>
