@@ -31,7 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Try to autoplay once after DOM is ready (per user request to attempt autoplay)
+  // The page includes the autoplay attribute and we also try programmatically; many browsers
+  // will block autoplay unless there's a prior user gesture or site engagement heuristics allow it.
   tryAutoPlay();
+
+  const statusEl = document.getElementById('audio-status');
+  function setStatus(text){ if (statusEl) statusEl.textContent = text; }
 
   // Button toggles playback state
   playBtn.addEventListener('click', async () => {
@@ -40,18 +45,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (audio.paused) {
         await audio.play();
         playBtn.textContent = 'Pause';
+        setStatus('Playing');
       } else {
         audio.pause();
         playBtn.textContent = 'Play';
+        setStatus('Paused');
       }
     } catch (err) {
       console.error('Playback failed:', err);
+      setStatus('Playback blocked — click Play to start.');
     }
   });
 
   // Keep button label in sync if user uses native controls
   audio.addEventListener('play', () => { playBtn.textContent = 'Pause'; });
   audio.addEventListener('pause', () => { playBtn.textContent = 'Play'; });
+
+  audio.addEventListener('playing', () => setStatus('Playing'));
+  audio.addEventListener('ended', () => setStatus('Ended'));
+  audio.addEventListener('error', () => setStatus('Audio error'));
 
   // Optional: keyboard accessibility — Space/Enter on button already works by default.
 });
