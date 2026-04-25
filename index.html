@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Is it Misato Monday?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style_index.css">
   </head>
@@ -32,7 +35,6 @@
             </div>
 
             <div class="player-controls">
-              <!-- hidden native controls: we control playback via custom UI -->
               <audio id="misato-audio" preload="metadata">
                 <source src="misato-theme.mp3" type="audio/mpeg">
                 Your browser does not support the audio element.
@@ -52,7 +54,7 @@
                 <span id="time-duration">0:00</span>
               </div>
 
-              <div id="audio-status" class="audio-status" aria-live="polite"></div>
+              <div id="audio-status" class="audio-status" aria-live="polite">Paused</div>
             </div>
           </div>
         </div>

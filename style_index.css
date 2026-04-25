@@ -1,5 +1,5 @@
 :root{
-    --bg: #8bd450;
+    --bg: #a6e066;
     --accent: #734f9a;
     --dark: #1d1a2f;
 }
@@ -8,14 +8,14 @@
 
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Roboto Condensed', Arial, Helvetica, sans-serif;
     background-color: var(--bg);
     display: flex;
     justify-content: center;
-    padding: 20px;
+    padding: 28px 20px;
 }
 
-.container{ max-width: 900px; width: 100%; }
+.container{ max-width: 960px; width: 100%; }
 
 .title{
     display: flex;
@@ -35,16 +35,7 @@ body {
 
 .calendar-page{ background-color: var(--accent); border-radius: 0 0 10px 10px; padding: 18px; display:flex; flex-direction: column; align-items: center; gap: 8px; }
 
-.calendar-page p{ margin: 0; }
-
-/* Day name styling (scope narrowly to avoid affecting player text) */
-#day-name {
-  color: var(--bg);
-  font-size: clamp(36px, 8vw, 90px);
-  text-align: center;
-  text-transform: uppercase;
-  margin: 0;
-}
+#day-name { color: var(--bg); font-size: clamp(28px, 7.5vw, 72px); text-align: center; text-transform: uppercase; margin: 0; font-weight:700; }
 
 .message{ color: var(--dark); font-size: 13px; text-transform: uppercase; margin: 0; }
 
@@ -61,19 +52,18 @@ body {
 .player-text p{ margin: 0; text-align: left; color: var(--accent); font-size: 14px; }
 .only-monday{ font-size: 12px; }
 
-/* New custom player styles */
-.player{ background: linear-gradient(180deg, rgba(29,26,47,0.95), rgba(29,26,47,0.95)); padding: 14px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
-.player-art{ width: 96px; height: 72px; border-radius: 8px; flex-shrink: 0; }
+.player{ background: linear-gradient(180deg, rgba(29,26,47,0.98), rgba(29,26,47,0.95)); padding: 14px; border-radius: 12px; box-shadow: 0 8px 26px rgba(0,0,0,0.28); }
+.player-art{ width: 88px; height: 66px; border-radius: 8px; flex-shrink: 0; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
 .player-body{ display:flex; flex-direction: column; gap: 8px; width:100%; }
 .player-meta{ display:flex; flex-direction:column; }
-.player-title{ color: var(--accent); font-weight:700; letter-spacing: 1px; }
-.player-sub{ color: #caaef0; font-size: 12px; }
+.player-title{ color: #d9b6ff; font-weight:700; letter-spacing: 1px; font-size: 14px; }
+.player-sub{ color: #bfa6d6; font-size: 12px; }
 .player-controls{ display:flex; align-items:center; gap: 12px; }
-.play-btn{ width:44px; height:44px; border-radius:8px; border: none; background: var(--accent); color: var(--dark); font-weight:700; cursor:pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+.play-btn{ width:44px; height:44px; border-radius:8px; border: none; background: #b89be4; color: var(--dark); font-weight:700; cursor:pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
 .play-btn:active{ transform: translateY(1px); }
 .progress-wrap{ flex:1; }
-.progress{ width:100%; height:8px; background: rgba(255,255,255,0.07); border-radius:6px; overflow:hidden; }
-.progress-filled{ height:100%; background: linear-gradient(90deg,#a773cc,#734f9a); width:0%; transition: width 0.08s linear; }
+.progress{ width:100%; height:8px; background: rgba(255,255,255,0.04); border-radius:6px; overflow:hidden; }
+.progress-filled{ height:100%; background: linear-gradient(90deg,#9e73c4,#6d3f9a); width:0%; transition: width 0.08s linear; }
 .time{ color:#bdb3d1; font-size:12px; display:flex; gap:6px; align-items:center; }
 .sep{ opacity:0.5 }
 .audio-status{ color:#bdb3d1; font-size:12px; margin-left:8px; }
