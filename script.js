@@ -118,4 +118,51 @@ document.addEventListener('DOMContentLoaded', () => {
     navigator.mediaSession.setActionHandler('seekforward', (details)=>{ audio.currentTime = Math.min(audio.duration, audio.currentTime + (details.seekOffset || 10)); });
     navigator.mediaSession.setActionHandler('seekto', (details)=>{ if (details.fastSeek && 'fastSeek' in audio) audio.fastSeek(details.seekTime); else audio.currentTime = details.seekTime; });
   }
+
+  // Misato calendar (funny meme calendar)
+  function buildCalendar(containerId){
+    const grid = document.getElementById(containerId);
+    if (!grid) return;
+    const now = new Date();
+    let year = now.getFullYear();
+    let month = now.getMonth();
+
+    function render(){
+      grid.innerHTML = '';
+      const title = document.getElementById('mc-title');
+      const first = new Date(year, month, 1);
+      const last = new Date(year, month+1, 0);
+      title.textContent = first.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+      // week day of first: make Monday = 1 ... Sunday = 7
+      const startIndex = (first.getDay() + 6) % 7;
+      for (let i=0;i<startIndex;i++){ const e = document.createElement('div'); e.className='mc-cell'; e.innerHTML=''; grid.appendChild(e); }
+
+      for (let d=1; d<=last.getDate(); d++){
+        const cell = document.createElement('div');
+        cell.className = 'mc-cell';
+        const date = new Date(year, month, d);
+        const weekday = date.getDay();
+        const dom = document.createElement('div'); dom.className='date'; dom.textContent = d;
+        const note = document.createElement('div'); note.className='note';
+        if (weekday === 1){
+          note.textContent = "MISATO MONDAY — Summon the theme";
+          cell.classList.add('misato');
+          const summon = document.createElement('button'); summon.textContent='Summon'; summon.className='mc-summon'; summon.addEventListener('click', ()=>{ try{ audio.muted=false; audio.play(); setStatus('Playing (Summoned)'); }catch(e){ setStatus('Click Play to start'); } });
+          cell.appendChild(dom); cell.appendChild(note); cell.appendChild(summon);
+        } else if (weekday === 0){
+          note.textContent = "Sabbath of the NERV: relax.";
+          cell.appendChild(dom); cell.appendChild(note);
+        } else if (d === now.getDate() && month === now.getMonth()){ note.textContent = "Today — enjoy"; cell.appendChild(dom); cell.appendChild(note); }
+        else { note.textContent = ""; cell.appendChild(dom); cell.appendChild(note); }
+        grid.appendChild(cell);
+      }
+    }
+
+    document.getElementById('mc-prev').addEventListener('click', ()=>{ month--; if (month<0){ month=11; year--; } render(); });
+    document.getElementById('mc-next').addEventListener('click', ()=>{ month++; if (month>11){ month=0; year++; } render(); });
+    render();
+  }
+
+  buildCalendar('mc-grid');
 });

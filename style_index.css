@@ -35,7 +35,7 @@ body{
 
 .message{ color: rgba(20,10,22,0.9); font-size:13px; text-transform:uppercase; margin:0 }
 
-  .player{ display:flex; align-items:center; gap:16px; background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.48)); padding:14px; border-radius:12px; box-shadow: 0 12px 28px rgba(0,0,0,0.35); width: min(820px, 78%); }
+.player{ display:flex; align-items:center; gap:16px; background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.48)); padding:14px; border-radius:12px; box-shadow: 0 12px 28px rgba(0,0,0,0.35); width: min(820px, 78%); }
   .player-art{ width:86px; height:70px; border-radius:8px; flex-shrink:0; object-fit:cover; box-shadow: 0 4px 14px rgba(0,0,0,0.3) }
   .player-body{ display:flex; flex-direction:column; gap:8px; width:100% }
   .player-meta{ display:flex; flex-direction:column }
@@ -49,7 +49,25 @@ body{
   .progress-filled{ height:100%; background: linear-gradient(90deg, var(--eva-green), #a2e667); width:0%; transition: width 0.08s linear }
   .time{ color:#cfc6de; font-size:12px; display:flex; gap:6px; align-items:center; white-space:nowrap }
   .sep{ opacity:0.6 }
-  .audio-status{ color:#cfc6de; font-size:12px; margin-left:8px }
+.audio-status{ color:#cfc6de; font-size:12px; margin-left:8px }
+
+/* Misato calendar (meme calendar) */
+.misato-calendar{ width: min(820px,78%); background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:12px; box-shadow: 0 10px 26px rgba(0,0,0,0.22); color: #efe8fb }
+.mc-header{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px }
+.mc-title{ font-weight:700; color: var(--eva-green) }
+.mc-btn{ background:var(--eva-purple); color:var(--eva-dark); border:none; padding:6px 10px; border-radius:8px; cursor:pointer }
+.mc-weekdays{ display:grid; grid-template-columns: repeat(7,1fr); gap:6px; text-align:center; color:#cfc6de; font-size:12px; padding:6px }
+.mc-grid{ display:grid; grid-template-columns: repeat(7,1fr); gap:6px; padding:6px }
+.mc-cell{ background: rgba(0,0,0,0.35); padding:10px; border-radius:8px; min-height:70px; display:flex; flex-direction:column; justify-content:flex-start; gap:6px }
+.mc-cell.misato{ border:2px solid var(--eva-green); box-shadow: 0 6px 20px rgba(0,0,0,0.25); position:relative }
+.mc-cell .date{ font-weight:700; color: var(--accent-2) }
+.mc-cell .note{ font-size:12px; color:#d6c7ef }
+.mc-footer{ padding:8px; font-size:13px; color:#d6c7ef; text-align:center }
+
+@media (max-width:720px){
+  .mc-cell{ min-height:56px; padding:8px }
+  .mc-weekdays{ font-size:11px }
+}
 
 @media (max-width:720px){
   .player{ width: 96%; flex-direction:column; align-items:stretch; padding:12px }
