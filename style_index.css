@@ -35,26 +35,28 @@ body{
 
 .message{ color: rgba(20,10,22,0.9); font-size:13px; text-transform:uppercase; margin:0 }
 
-.player{ display:flex; align-items:center; gap:16px; background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.45)); padding:14px; border-radius:12px; box-shadow: 0 12px 28px rgba(0,0,0,0.35); width: min(820px, 78%); }
-.player-art{ width:86px; height:70px; border-radius:8px; flex-shrink:0; object-fit:cover; box-shadow: 0 4px 14px rgba(0,0,0,0.3) }
-.player-body{ display:flex; flex-direction:column; gap:8px; width:100% }
-.player-meta{ display:flex; flex-direction:column }
-.player-title{ color: var(--accent-2); font-weight:700; letter-spacing:1px; font-size:14px }
-.player-sub{ color: #bfa6d6; font-size:12px }
-.player-controls{ display:flex; align-items:center; gap:12px }
-.play-btn{ width:46px; height:46px; border-radius:10px; border:none; background:var(--eva-green); color:var(--eva-dark); font-weight:700; cursor:pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.25) }
-.play-btn:active{ transform: translateY(1px) }
-.progress-wrap{ flex:1 }
-.progress{ width:100%; height:10px; background: rgba(255,255,255,0.03); border-radius:6px; overflow:hidden }
-.progress-filled{ height:100%; background: linear-gradient(90deg, var(--eva-green), #a2e667); width:0%; transition: width 0.08s linear }
-.time{ color:#cfc6de; font-size:12px; display:flex; gap:6px; align-items:center }
-.sep{ opacity:0.6 }
-.audio-status{ color:#cfc6de; font-size:12px; margin-left:8px }
+  .player{ display:flex; align-items:center; gap:16px; background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.48)); padding:14px; border-radius:12px; box-shadow: 0 12px 28px rgba(0,0,0,0.35); width: min(820px, 78%); }
+  .player-art{ width:86px; height:70px; border-radius:8px; flex-shrink:0; object-fit:cover; box-shadow: 0 4px 14px rgba(0,0,0,0.3) }
+  .player-body{ display:flex; flex-direction:column; gap:8px; width:100% }
+  .player-meta{ display:flex; flex-direction:column }
+  .player-title{ color: var(--accent-2); font-weight:700; letter-spacing:1px; font-size:14px }
+  .player-sub{ color: #bfa6d6; font-size:12px }
+  .player-controls{ display:flex; align-items:center; gap:12px; width:100% }
+  .play-btn{ width:46px; height:46px; border-radius:10px; border:none; background:var(--eva-green); color:var(--eva-dark); font-weight:700; cursor:pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.25); flex: 0 0 auto }
+  .play-btn:active{ transform: translateY(1px) }
+  .progress-wrap{ flex:1; display:flex; align-items:center }
+  .progress{ width:100%; height:10px; background: rgba(255,255,255,0.03); border-radius:6px; overflow:hidden }
+  .progress-filled{ height:100%; background: linear-gradient(90deg, var(--eva-green), #a2e667); width:0%; transition: width 0.08s linear }
+  .time{ color:#cfc6de; font-size:12px; display:flex; gap:6px; align-items:center; white-space:nowrap }
+  .sep{ opacity:0.6 }
+  .audio-status{ color:#cfc6de; font-size:12px; margin-left:8px }
 
 @media (max-width:720px){
-  .player{ width: 92%; flex-direction:column; align-items:stretch; }
-  .player-controls{ width:100%; }
-  .play-btn{ width:52px; height:52px }
+  .player{ width: 96%; flex-direction:column; align-items:stretch; padding:12px }
+  .player-controls{ width:100%; display:flex; flex-direction:row; gap:10px; align-items:center }
+  .play-btn{ width:48px; height:48px }
+  .progress-wrap{ order: 2; width: 100%; }
+  .time{ order: 3; justify-self:flex-end }
   #day-name{ font-size: clamp(28px, 12vw, 64px) }
   .title h1{ font-size: 1.1rem }
 }
