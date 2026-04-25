@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (weekday === 1){
           note.textContent = "MISATO MONDAY — Summon the theme";
           cell.classList.add('misato');
-          const summon = document.createElement('button'); summon.textContent='Summon'; summon.className='mc-summon'; summon.addEventListener('click', ()=>{ try{ audio.muted=false; audio.play(); setStatus('Playing (Summoned)'); }catch(e){ setStatus('Click Play to start'); } });
+          const summon = document.createElement('button'); summon.textContent='Summon'; summon.className='mc-summon'; summon.addEventListener('click', ()=>{ try{ audio.muted=false; audio.play(); setStatus('Playing (Summoned)'); incrementSummons(); }catch(e){ setStatus('Click Play to start'); } });
           cell.appendChild(dom); cell.appendChild(note); cell.appendChild(summon);
         } else if (weekday === 0){
           note.textContent = "Sabbath of the NERV: relax.";
@@ -165,4 +165,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   buildCalendar('mc-grid');
+
+  // Summon counter logic
+  const mcCountEl = document.getElementById('mc-count');
+  const mcReset = document.getElementById('mc-reset');
+  const summonKey = 'misato_summons';
+  function getSummons(){ return Number(localStorage.getItem(summonKey) || 0); }
+  function setSummons(v){ localStorage.setItem(summonKey, String(v)); mcCountEl.textContent = `Summons: ${v}`; }
+  function incrementSummons(){ const v = getSummons() + 1; setSummons(v); }
+  // initialize
+  setSummons(getSummons());
+  mcReset.addEventListener('click', ()=>{ setSummons(0); setStatus('Summons reset'); });
 });
