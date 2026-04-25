@@ -51,7 +51,7 @@ body{
   .sep{ opacity:0.6 }
 .audio-status{ color:#cfc6de; font-size:12px; margin-left:8px }
 
-/* Misato calendar (meme calendar) */
+.misato-calendar{}
 .misato-calendar{ width: min(820px,78%); background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:12px; box-shadow: 0 10px 26px rgba(0,0,0,0.22); color: #efe8fb }
 .mc-header{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px }
 .mc-left{ flex:0 0 auto }
@@ -92,4 +92,11 @@ body{
   .mc-weekdays{ display:none }
   .mc-header .mc-title{ font-size:14px }
   .mc-summary{ display:block }
+}
+
+@media (max-width:420px){
+  .mc-grid{ grid-template-columns: repeat(7, minmax(88px, 110px)); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .mc-cell{ min-height:46px; padding:6px 8px; }
+  .mc-cell .note{ display:none }
+  .mc-summon{ padding:4px 6px; font-size:12px }
 }

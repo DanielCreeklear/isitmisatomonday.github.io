@@ -119,7 +119,6 @@ document.addEventListener('DOMContentLoaded', () => {
     navigator.mediaSession.setActionHandler('seekto', (details)=>{ if (details.fastSeek && 'fastSeek' in audio) audio.fastSeek(details.seekTime); else audio.currentTime = details.seekTime; });
   }
 
-  // Misato calendar (funny meme calendar)
   function buildCalendar(containerId){
     const grid = document.getElementById(containerId);
     if (!grid) return;
@@ -135,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const last = new Date(year, month+1, 0);
       title.textContent = first.toLocaleString('en-US', { month: 'long', year: 'numeric' });
 
-      // week day of first: make Monday = 1 ... Sunday = 7
+      
       const startIndex = (first.getDay() + 6) % 7;
       for (let i=0;i<startIndex;i++){ const e = document.createElement('div'); e.className='mc-cell'; e.innerHTML=''; grid.appendChild(e); }
 
@@ -183,7 +182,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
     toggle.addEventListener('click', ()=>{ setCollapsed(!collapsed); });
-      // summary: find next Monday
       if (summary){
         const nextMonday = (() => {
           const today = new Date();
@@ -201,19 +199,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   buildCalendar('mc-grid');
 
-  // default collapsed on mobile and compact by default
   const defaultCollapsed = window.matchMedia('(max-width: 720px)').matches;
   const toggleBtn = document.getElementById('mc-toggle');
   if (toggleBtn && defaultCollapsed){ setTimeout(()=>{ toggleBtn.click(); }, 60); }
 
-  // Summon counter logic
   const mcCountEl = document.getElementById('mc-count');
   const mcReset = document.getElementById('mc-reset');
   const summonKey = 'misato_summons';
   function getSummons(){ return Number(localStorage.getItem(summonKey) || 0); }
   function setSummons(v){ localStorage.setItem(summonKey, String(v)); mcCountEl.textContent = `Summons: ${v}`; }
   function incrementSummons(){ const v = getSummons() + 1; setSummons(v); }
-  // initialize
   setSummons(getSummons());
   mcReset.addEventListener('click', ()=>{ setSummons(0); setStatus('Summons reset'); });
 });
