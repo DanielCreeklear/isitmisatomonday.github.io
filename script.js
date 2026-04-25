@@ -161,6 +161,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('mc-prev').addEventListener('click', ()=>{ month--; if (month<0){ month=11; year--; } render(); });
     document.getElementById('mc-next').addEventListener('click', ()=>{ month++; if (month>11){ month=0; year++; } render(); });
+    const toggle = document.getElementById('mc-toggle');
+    const gridWrap = document.getElementById('mc-grid').parentElement;
+    let collapsed = false;
+    toggle.addEventListener('click', ()=>{
+      collapsed = !collapsed;
+      if (collapsed){ grid.style.display='none'; document.querySelector('.mc-weekdays').style.display='none'; toggle.textContent='▸'; } else { grid.style.display='grid'; document.querySelector('.mc-weekdays').style.display='grid'; toggle.textContent='▾'; }
+    });
     render();
   }
 

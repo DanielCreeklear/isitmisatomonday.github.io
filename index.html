@@ -27,9 +27,16 @@
 
         <div class="misato-calendar" id="misato-calendar">
           <div class="mc-header">
-            <button id="mc-prev" class="mc-btn" aria-label="Previous month">‹</button>
-            <div id="mc-title" class="mc-title">Month Year</div>
-            <button id="mc-next" class="mc-btn" aria-label="Next month">›</button>
+            <div class="mc-left">
+              <button id="mc-prev" class="mc-btn" aria-label="Previous month">‹</button>
+            </div>
+            <div class="mc-center">
+              <div id="mc-title" class="mc-title">Month Year</div>
+            </div>
+            <div class="mc-right">
+              <button id="mc-toggle" class="mc-toggle" aria-label="Toggle calendar">▾</button>
+              <button id="mc-next" class="mc-btn" aria-label="Next month">›</button>
+            </div>
           </div>
           <div class="mc-weekdays">
             <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
