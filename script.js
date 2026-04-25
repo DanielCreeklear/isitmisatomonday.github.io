@@ -14,29 +14,52 @@ document.addEventListener('DOMContentLoaded', () => {
   titleEl.textContent = isMonday ? 'TODAY IS MISATO MONDAY' : 'IS TODAY MISATO MONDAY?';
   msgEl.textContent = isMonday ? "It's Misato monday!" : "It's not Misato monday!";
 
-  // Handle play/pause with proper promise handling. The user requested an attempt to autoplay,
-  // but browsers may block it. We'll try to autoplay and fall back to showing the Play button.
+  // Handle play/pause with proper promise handling. We'll attempt unmuted autoplay first,
+  // then fall back to muted autoplay (widely allowed), and finally show the Play button.
+  // If muted autoplay succeeds we listen for the first user gesture to unmute.
   async function tryAutoPlay() {
     if (!audio) return;
+    // First attempt: normal autoplay (may be blocked by policy)
     try {
-      // Attempt to play. This will succeed only if browser allows autoplay for this page.
       await audio.play();
       playBtn.textContent = 'Pause';
+      setStatus('Playing');
+      return;
     } catch (err) {
-      // Autoplay failed (most likely). Keep button as Play so user can start audio.
-      playBtn.textContent = 'Play';
-      // Do not treat this as an error for the user — it's expected behaviour in many browsers.
-      // console.debug('Autoplay blocked or failed:', err);
+      // Normal autoplay failed. Try muted autoplay (more likely to be allowed).
+      try {
+        audio.muted = true;
+        await audio.play();
+        playBtn.textContent = 'Pause';
+        setStatus('Playing (muted)');
+
+        // After muted autoplay succeeds, unmute on first user gesture.
+        const onFirstGesture = async () => {
+          // user gesture — safe to unmute
+          audio.muted = false;
+          try {
+            await audio.play();
+            setStatus('Playing');
+          } catch (e) {
+            // If unmuting+play fails, keep playing muted and prompt user
+            setStatus('Playing (muted) — tap to unmute');
+          }
+          document.removeEventListener('pointerdown', onFirstGesture);
+        };
+        document.addEventListener('pointerdown', onFirstGesture, { once: true });
+        return;
+      } catch (err2) {
+        // Muted autoplay also failed. Show play button for manual start.
+        playBtn.textContent = 'Play';
+        setStatus('Autoplay blocked — click Play to start.');
+      }
     }
   }
 
   // Try to autoplay once after DOM is ready (per user request to attempt autoplay)
-  // The page includes the autoplay attribute and we also try programmatically; many browsers
-  // will block autoplay unless there's a prior user gesture or site engagement heuristics allow it.
-  tryAutoPlay();
-
   const statusEl = document.getElementById('audio-status');
   function setStatus(text){ if (statusEl) statusEl.textContent = text; }
+  tryAutoPlay();
 
   // Button toggles playback state
   playBtn.addEventListener('click', async () => {
